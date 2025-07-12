@@ -1,0 +1,14 @@
+#userGreeting {
+
+    font-size: x-large;
+    font-weight: bold;
+    color: azure;
+}
+
+#loginPage {
+
+    display: flex;
+    flex-direction: column;
+    background-color: black;
+
+}
