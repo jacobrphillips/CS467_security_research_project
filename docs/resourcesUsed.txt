@@ -1,3 +1,7 @@
+These are general resources used for the project that may not be direct code,
+but still had a place in our project worth mentioning.
+
 https://www.atlassian.com/git/tutorials/using-branches
 https://www.youtube.com/watch?v=Lf3DYRvCPFo&ab_channel=KahanDataSolutions
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime
+https://www.geeksforgeeks.org/javascript/how-to-call-javascript-function-in-html/
