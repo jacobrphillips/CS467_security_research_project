@@ -27,5 +27,7 @@ function getTimeOfDayGreeting() {
 
 }
 
+
+// Greet user based on the time.
 let userGreetingElement = document.getElementById("userGreeting");
 userGreetingElement.innerHTML = `Good ${getTimeOfDayGreeting()}, please login...`;
