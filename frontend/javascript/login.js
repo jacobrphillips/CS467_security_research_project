@@ -1,0 +1,31 @@
+// Citations 1
+function getTimeOfDayGreeting() {
+
+    /*
+    
+    Returns a greeting to the user
+    based on the time of day.
+    
+    */
+
+    let today = new Date();
+    
+    if (today.getHours() >= 16 && today.getHours() <=24) {
+
+        return "evening";
+    }
+
+    else if (today.getHours() >= 1 && today.getHours() <= 10) {
+
+        return "morning"
+    }
+
+    else {
+
+        return "afternoon"
+    }
+
+}
+
+let userGreetingElement = document.getElementById("userGreeting");
+userGreetingElement.innerHTML = `Good ${getTimeOfDayGreeting()}, please login...`;
