@@ -1,15 +1,37 @@
+/* Citations 
+
+4: invocation of flex container 
+5: flex container cover entire page
+
+*/
+
+#loginPage {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: black;
+    height: 100vh;
+    width: 100%;
+}
+
 #userGreeting {
 
     font-size: x-large;
     font-weight: bold;
     color: azure;
+    align-items: flex-start;
 }
 
-/* Citations 4: invocation of flex container */
-#loginPage {
+#loginForm {
 
-    display: flex;
-    flex-direction: column;
-    background-color: black;
+    align-items: center;
+}
 
+#usernameLabel,
+#passwordLabel {
+
+    font-size: medium;
+    font-weight: bold;
+    color: azure;
 }
