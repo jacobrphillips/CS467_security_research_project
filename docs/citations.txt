@@ -3,3 +3,4 @@ Project Citations:
 1. “Date.prototype.getTime() - JavaScript | MDN.” Developer.mozilla.org, developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime.
 2. Bootstrap. “Bootstrap.” Getbootstrap.com, 2022, getbootstrap.com/.
 3. NeuralNine. “Full Flask Course for Python - from Basics to Deployment.” YouTube, NeuralNine, 21 July 2024, www.youtube.com/watch?v=oQ5UfJqW5Jo. Accessed 17 Apr. 2025.
+4. “Basic Concepts of Flexbox.” MDN Web Docs, Mozilla, developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox.
