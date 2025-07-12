@@ -1,6 +1,6 @@
 /* Citations 
 
-4: invocation of flex container 
+4: invocation of flex container, centering of flex items
 5: flex container cover entire page
 
 */
@@ -9,6 +9,7 @@
 
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     background-color: black;
     height: 100vh;
