@@ -1,0 +1,3 @@
+Project Citations:
+
+1. “Date.prototype.getTime() - JavaScript | MDN.” Developer.mozilla.org, developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime.
