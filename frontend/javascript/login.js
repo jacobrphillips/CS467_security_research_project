@@ -10,7 +10,7 @@ function getTimeOfDayGreeting() {
 
     let today = new Date();
     
-    if (today.getHours() >= 16 && today.getHours() <=24) {
+    if ((today.getHours() >= 16 && today.getHours() < 24) || today.getHours() == 0) {
 
         return "evening";
     }
@@ -30,4 +30,4 @@ function getTimeOfDayGreeting() {
 
 // Greet user based on the time.
 let userGreetingElement = document.getElementById("userGreeting");
-userGreetingElement.innerHTML = `Good ${getTimeOfDayGreeting()}, please login...`;
+userGreetingElement.textContent = `Good ${getTimeOfDayGreeting()}, please login...`;
