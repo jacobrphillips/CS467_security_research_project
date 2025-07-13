@@ -22,10 +22,10 @@
             <form action="/authenticateUser" method="post">
 
                 <label id="usernameLabel" for="username">Username:</label>
-                <input type="text" id="username" name="username" placeholder="bob123">
+                <input type="text" id="username" name="username" placeholder="bob123" maxlength="32" required>
 
                 <label id="passwordLabel" for="password">Password:</label>
-                <input type="password" id="password" name="password" placeholder="********">
+                <input type="password" id="password" name="password" placeholder="********" maxlength="255" required>
 
                 <!--Citations 2, 3: Bootstrap buttons used for logging in and clearing data-->
                 <button type="submit" class="btn btn-primary">Login</button>
