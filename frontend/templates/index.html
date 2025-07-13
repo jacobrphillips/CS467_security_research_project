@@ -16,29 +16,24 @@
     <!-- Main container for page. -->
     <div id="loginPage">
 
-            <div id="userGreeting">
-
         <h1 id="userGreeting"></h1>
+        <div id="loginForm">
 
-    </div>
+            <form action="/authenticateUser" method="post">
 
-    <div id="loginForm">
+                <label id="usernameLabel" for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="bob123">
 
-        <form action="/authenticateUser" method="post">
+                <label id="passwordLabel" for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="********">
 
-            <label id="usernameLabel" for="username">Username:</label>
-            <input type="text" id="username" name="username" placeholder="bob123">
+                <!--Citations 2, 3: Bootstrap buttons used for logging in and clearing data-->
+                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="reset" class="btn btn-danger">Clear</button>
 
-            <label id="passwordLabel" for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="********">
+            </form>
 
-            <!--Citations 2, 3: Bootstrap buttons used for logging in and clearing data-->
-            <button type="submit" class="btn btn-primary">Login</button>
-            <button type="reset" class="btn btn-danger">Clear</button>
-
-        </form>
-
-    </div>
+        </div>
 
     </div>
 
