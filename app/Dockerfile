@@ -1,4 +1,4 @@
-# Citation for the following web service configuration:
+# Citation for the following Dockerfile configuration:
 # Date: 14th July 2025
 # Adapted from: Copilot Chat suggestion
 # Source URL: \docs\Copilot-Chat-1.pdf
