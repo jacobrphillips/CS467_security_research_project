@@ -12,8 +12,27 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: cs467db
     volumes:
-      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
-      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    networks:
+      - cs467-net
+
+# Citation for the following web service configuration:
+# Date: 14th July 2025
+# Adapted from: Copilot Chat suggestion
+# Source URL: \docs\Copilot-Chat-1.pdf
+  web:
+    build:
+      context: ./app
+    container_name: cs467-web
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: development
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/cs467db
+    depends_on:
+      - db
     networks:
       - cs467-net
 
