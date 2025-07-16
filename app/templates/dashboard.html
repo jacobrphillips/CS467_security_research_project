@@ -1,12 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <link rel="stylesheet" href="../static/css/dashboard.css" />
+  <link rel="icon" href="../static/img/fauxbank-favicon.png" type="image/png" />
+  <script src="../static/javascript/bootstrap.min.js"></script>
+  <script src="../static/javascript/login.js" defer></script>
+  <title>FauxBank: Website Security Research Project</title>
 </head>
+
 <body>
-    <h1>Dashboard</h1>
-    <p>Welcome to the dashboard!</p>
+  <nav class="navbar">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="../static/img/fauxbank-logo-2.png" alt="FauxBank Logo" /></a>
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('dashboard')}}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/transactions">Transactions</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/profile">Profile</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/logout">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="greeting-container">
+      <h1 class="greeting">
+        Welcome back, {{ user.first_name }} {{ user.last_name }}!
+      </h1>
+      <p>Here's what's happening with your accounts today.</p>
+    </div>
+
+    <!--  # Citation for the following HTML:
+            # Date: 16th July 2025
+            # Adapted from: Python | Using for loop in Flask
+            # Source URL: https://www.geeksforgeeks.org/python/python-using-for-loop-in-flask/
+      -->
+    <div class="account-info row">
+      {% for account in user.accounts %}
+      <div class="col-md-6 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">
+              {{ account.account_type.capitalize() }} Account
+            </h5>
+            <p class="card-text">
+              <strong>Balance:</strong> ${{ "{:,.2f}".format(account.balance)
+              }}
+            </p>
+            <p class="card-text">
+              <strong>Account Number:</strong> {{ account.account_number }}
+            </p>
+            <p class="card-text">
+              <small class="text-muted">Opened on {{ account.account_created_at.strftime('%Y-%m-%d')
+                }}</small>
+            </p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="quick-actions row">
+      <div class="col-md-6 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">
+              Quick Actions
+            </h5>
+            <div class="button-row">
+              <button type="button" class="btn btn-primary"><a class="quick-actions-nav-link" href="/pay">Pay
+                  Bills</a></button>
+              <button type="button" class="btn btn-info"> <a class="quick-actions-nav-link"
+                  href="/transactions">Transactions</a></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 
+        # Citation for the following HTML:
+        # Date: 16th July 2025
+        # Adapted from: ChatGPT suggestion
+        # Source URL: \docs\ChatGPT-Chat-2.pdf
+    -->
+    <div class="transactions-info row">
+      <div class="col-12 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Recent Transactions</h5>
+            
+            {% set all_transactions = [] %}
+            {% for account in user.accounts %}
+              {% if account.transactions %}
+                {% for transaction in account.transactions %}
+                  {% do all_transactions.append({
+                    'account_type': account.account_type,
+                    'account_number': account.account_number,
+                    'type': transaction.type,
+                    'amount': transaction.amount,
+                    'description': transaction.description,
+                    'created_at': transaction.created_at
+                  }) %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+            
+            {% if all_transactions %}
+              <ul class="list-group list-group-flush">
+                {% for t in all_transactions %}
+                <li class="list-group-item">
+                  <strong>{{ t.account_type.capitalize() }} ({{ t.account_number }}):</strong>
+                  {{ t.type | capitalize }} — ${{ "{:,.2f}".format(t.amount) }} <br />
+                  <small>{{ t.description or 'No description' }}</small><br />
+                  <small class="text-muted">{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>No transactions found.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="mt-4">
+    <div class="container">
+      <p class="text-center">&copy; 2025 FauxBank. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
+
 </html>
