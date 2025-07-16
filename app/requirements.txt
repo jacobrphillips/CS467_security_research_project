@@ -5,3 +5,6 @@
 
 Flask
 psycopg2-binary
+
+#added July 16, 2025
+Flask-Login
