@@ -1,6 +1,10 @@
 import psycopg2
 import os
 
+# Citation for the following jinja2 extension:
+# Date: 14th July 2025
+# Adapted from: Copilot inline suggestion
+
 DATABASE_URL = os.environ.get('DATABASE_URL')
 
 def get_connection():

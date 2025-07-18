@@ -4,7 +4,7 @@ from models import User
 from dashboard import get_accounts
 from login import get_user_by_credentials
 
-# Citation for the following code:
+# Citation for the following code (lines 16 to 74):
 # Date: 14th July 2025
 # Adapted from: Copilot Chat suggestion
 # Source URL: \docs\Copilot-Chat-1.pdf
@@ -15,7 +15,7 @@ from login import get_user_by_credentials
 
 app = Flask(__name__)
 
-# Citation for the following HTML:
+# Citation for the following jinja2 extension:
 # Date: 16th July 2025
 # Adapted from: ChatGPT suggestion
 # Source URL: \docs\ChatGPT-Chat-2.pdf
