@@ -6,6 +6,10 @@
 
 This project explores common web application vulnerabilities using a deliberately insecure Flask-based web app known as FauxBank. Each team member will research, implement, exploit, and patch specific OWASP Top 10 vulnerabilities in both insecure and secured versions of the application.
 
+# Disclaimer
+
+This project is for research purposes only and contains vulnerable code - Oregon State University CS 467
+
 ## Objectives
 
 - Simulate real-world attack vectors
