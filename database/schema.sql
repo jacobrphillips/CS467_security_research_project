@@ -71,3 +71,14 @@ CREATE TABLE payees (
     Address       VARCHAR(255),
     CreatedAt     TIMESTAMP DEFAULT NOW()
 );
+
+-- LOGS
+
+CREATE TABLE logs (
+    LogID      SERIAL PRIMARY KEY,
+    UserID     INT REFERENCES users(UserID) ON DELETE SET NULL,
+    Action     VARCHAR(50) NOT NULL,
+    IPAddress  INET,
+    Meta       TEXT,
+    CreatedAt  TIMESTAMP DEFAULT NOW()
+);

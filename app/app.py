@@ -3,6 +3,7 @@ from flask_login import LoginManager
 from models import User
 from dashboard import get_accounts
 from login import get_user_by_credentials
+from audit import log_action
 
 # Citation for the following code (lines 16 to 74):
 # Date: 14th July 2025
@@ -25,6 +26,7 @@ app.jinja_env.add_extension('jinja2.ext.do')
 login_manager = LoginManager()
 login_manager.init_app(app)
 
+
 @login_manager.user_loader
 def load_user(user_id):
     """
@@ -34,6 +36,7 @@ def load_user(user_id):
     if user:
         return User(id=user['id'], email=user['email'])
     return None
+
 
 # --- Login route ---
 @app.route('/', methods=['GET', 'POST'])
@@ -47,11 +50,15 @@ def login():
 
         user = get_user_by_credentials(email, password)
         if user:
+            log_action(user['id'], 'login_success', request.remote_addr, 'Logged in via app.py')
             return redirect(f"/dashboard?id={user['id']}")
         else:
+            log_action(None, 'login_failed', request.remote_addr, f'SQLi? Email: {email} | '
+                                                                  f'PW: {password}')
             return render_template('index.html', error="Invalid email or password.")
 
     return render_template('index.html')
+
 
 # --- Dashboard route ---
 @app.route('/dashboard', methods=['GET'])
@@ -61,13 +68,14 @@ def dashboard():
     """
     user_id = request.args.get('id')
     if not user_id:
-         return render_template('index.html', error="User does not exist.")
-    
+        return render_template('index.html', error="User does not exist.")
+
     user = get_accounts(user_id)
     if user:
         return render_template('dashboard.html', user=user)
     else:
         return render_template('index.html', error="User not found.")
+
 
 # --- Run the Flask app ---
 if __name__ == '__main__':
