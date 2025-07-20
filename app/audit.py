@@ -14,7 +14,7 @@ def log_action(user_id, action, ip_address, meta):
             INSERT INTO cs467.logs (UserID, Action, IPAddress, Meta, CreatedAt)
             VALUES (%s, %s, %s, %s, %s)
             """,
-            (user_id, action, ip_address, meta, datetime.utcnow())
+            (user_id, action, ip_address, meta)
         )
         conn.commit()
         cur.close()

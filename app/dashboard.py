@@ -1,4 +1,6 @@
 from db import get_connection
+from audit import log_action
+
 
 # Citation for the following method:
 # Date: 16th July 2025
@@ -20,14 +22,14 @@ def get_accounts(user_id):
             WHERE users.UserID = %s
             ORDER BY accounts.AccountID, transactions.CreatedAt DESC;
         """, (user_id,))
-        
+
         rows = cur.fetchall()
         cur.close()
         conn.close()
-        
+
         if not rows:
             return None
-        
+
         user_info = {
             'id': rows[0][0],
             'first_name': rows[0][1],
@@ -37,12 +39,12 @@ def get_accounts(user_id):
             'updated_at': rows[0][5],
             'accounts': []
         }
-        
+
         accounts_map = {}  # To track accounts already added
-        
+
         for row in rows:
             account_id = row[6]
-            
+
             if account_id not in accounts_map:
                 accounts_map[account_id] = {
                     'account_id': account_id,
@@ -53,7 +55,7 @@ def get_accounts(user_id):
                     'transactions': []
                 }
                 user_info['accounts'].append(accounts_map[account_id])
-            
+
             # Transaction info might be None if no transactions exist
             transaction_id = row[11]
             if transaction_id is not None:
@@ -65,9 +67,9 @@ def get_accounts(user_id):
                     'created_at': row[15]
                 }
                 accounts_map[account_id]['transactions'].append(transaction)
-        
+
         return user_info
-    
+
     except Exception as e:
-        print(f"Error in get_accounts_with_transactions: {e}")
+        log_action(user_id, 'error_dashboard_fetch', 'server', f'DB error: {str(e)}')
         return None
