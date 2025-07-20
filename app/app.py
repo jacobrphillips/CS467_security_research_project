@@ -19,7 +19,7 @@ from db import get_connection
 
 app = Flask(__name__)
 app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
-csrf = CSRFProtect(app)
+#csrf = CSRFProtect(app)
 
 
 # Citation for the following jinja2 extension:
@@ -65,6 +65,14 @@ def login():
 
     return render_template('index.html')
 
+
+# -- Logout route --
+@app.route('/logout', methods=['GET'])
+def logout():
+    """
+    Return user to main dashboard.
+    """
+    return render_template('index.html')
 
 # --- Dashboard route ---
 @app.route('/dashboard', methods=['GET'])
