@@ -1,0 +1,42 @@
+/* pay.css */
+/* Citation: Custom styling based on FauxBank Pay Bills mockup
+   Date: 20 July 2025
+   Author: Richard Le
+   Based on: Dashboard.css and Bootstrap defaults
+*/
+
+.payment-form-container {
+    background-color: #fff;
+    border: 1px solid var(--secondary-color);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.03);
+    max-width: 1000px;
+    margin: auto;
+}
+
+.payment-form-container h5 {
+    font-weight: 600;
+}
+
+.payment-form-container .form-label {
+    font-weight: 500;
+}
+
+.payment-form-container .form-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.payment-form-container .btn {
+    min-width: 160px;
+}
+
+.payment-form-container .btn-outline-secondary {
+    background-color: white;
+    border: 1px solid #ccc;
+}
+
+.payment-form-container select:invalid {
+    color: #6c757d;
+}

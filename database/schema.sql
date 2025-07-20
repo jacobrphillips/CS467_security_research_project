@@ -58,6 +58,7 @@ CREATE TABLE transfers (
     Amount            DECIMAL(12,2) NOT NULL CHECK (Amount >= 0),
     PayFromAccountID  INT NOT NULL REFERENCES accounts(AccountID) ON DELETE CASCADE,
     PaymentDate       DATE DEFAULT CURRENT_DATE,
+    Memo              TEXT,
     CreatedAt         TIMESTAMP DEFAULT NOW()
 );
 
