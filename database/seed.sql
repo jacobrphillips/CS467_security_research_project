@@ -44,3 +44,10 @@ INSERT INTO transactions (AccountID, Type, Amount, Description)
 VALUES
   (1, 'transfer_out', 50.00, 'To Jacob Phillips'),
   (3, 'transfer_in',  50.00, 'From Richard Le');
+
+-- LOGS
+INSERT INTO logs (UserID, Action, IPAddress, Meta)
+VALUES
+  (1, 'login_success', '192.168.1.10', 'User logged in via Chrome'),
+  (1, 'view_dashboard', '192.168.1.10', 'Viewed account overview'),
+  (NULL, 'login_failed', '192.168.1.99', 'Attempted login with username: hacker@demo.com');
