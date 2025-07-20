@@ -1,9 +1,12 @@
-from flask import Flask, redirect, render_template, request
+from flask import Flask, redirect, render_template, request, session
 from flask_login import LoginManager
+from flask_wtf import CSRFProtect
 from models import User
 from dashboard import get_accounts
 from login import get_user_by_credentials
 from audit import log_action
+from db import get_connection
+
 
 # Citation for the following code (lines 16 to 74):
 # Date: 14th July 2025
@@ -15,6 +18,9 @@ from audit import log_action
 # Source URL: https://stackoverflow.com/questions/12075535/flask-login-cant-understand-how-it-works
 
 app = Flask(__name__)
+app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
+csrf = CSRFProtect(app)
+
 
 # Citation for the following jinja2 extension:
 # Date: 16th July 2025
@@ -77,6 +83,92 @@ def dashboard():
         return render_template('index.html', error="User not found.")
 
 
+# --- Submit Payment route ---
+SECURE_MODE = True  # Toggle between secure and insecure SQL mode
+
+
+@app.route('/submit_payment', methods=['POST'])
+def submit_payment():
+    payee_name = request.form.get('payee_name')
+    account_number = request.form.get('account_number')
+    routing_number = request.form.get('routing_number')
+    address = request.form.get('address')
+    amount = request.form.get('amount')
+    payment_date = request.form.get('payment_date') or None
+    pay_from = request.form.get('pay_from')
+    memo = request.form.get('memo') or ''
+    user_id = request.args.get('id') or session.get('user_id')
+
+    if not user_id:
+        return redirect('/')
+
+    if not all([payee_name, account_number, routing_number, amount, pay_from]):
+        return render_template('pay.html', error="Missing required fields")
+
+    conn = None
+    cur = None
+    try:
+        conn = get_connection()
+        cur = conn.cursor()
+
+        if SECURE_MODE:
+            cur.execute("""
+                INSERT INTO Transactions (
+                    user_id, account_number, payee_name, routing_number, address, amount, payment_date, memo
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            """, (user_id, pay_from, payee_name, routing_number, address, amount, payment_date, memo))
+
+            log_action(user_id, 'payment_scheduled_secure', request.remote_addr,
+                       f'Scheduled ${amount} to {payee_name}')
+        else:
+            payee_name = payee_name.replace("'", "''")
+            routing_number = routing_number.replace("'", "''")
+            address = address.replace("'", "''")
+            memo = memo.replace("'", "''")
+
+            raw_query = f"""
+                INSERT INTO Transactions (
+                    user_id, account_number, payee_name, routing_number, address, amount, payment_date, memo
+                ) VALUES (
+                    {user_id}, '{pay_from}', '{payee_name}', '{routing_number}', '{address}',
+                    {amount}, '{payment_date}', '{memo}'
+                )
+            """
+            cur.execute(raw_query)
+
+            log_action(user_id, 'payment_scheduled_insecure', request.remote_addr,
+                       f'Scheduled ${amount} to {payee_name} (INSECURE)')
+
+        conn.commit()
+        log_action(
+            user_id,
+            'payment_success',
+            request.remote_addr,
+            f'Payee: {payee_name} | Account: {account_number} | Amount: {amount} | Memo: {memo}'
+        )
+        return redirect(f"/dashboard?id={user_id}")
+
+    except Exception as e:
+        print("Payment Error:", e)
+        log_action(
+            user_id,
+            'payment_failed',
+            request.remote_addr,
+            f'Payee: {payee_name} | Amount: {amount} | Memo: {memo} | Error: {str(e)}'
+        )
+        log_action(
+            user_id,
+            'payment_attempt_failed',
+            request.remote_addr,
+            f'Payee: {payee_name} | Account: {account_number} | Amount: {amount} | Memo: {memo}'
+        )
+        return render_template('pay.html', error="Error processing payment. Please try again.")
+    finally:
+        if conn:
+            cur.close()
+            conn.close()
+
+            
 # --- Run the Flask app ---
 if __name__ == '__main__':
     app.run(host='0.0.0.0')

@@ -1,4 +1,5 @@
 from db import get_connection
+from datetime import datetime
 
 
 def log_action(user_id, action, ip_address, meta):
@@ -10,8 +11,8 @@ def log_action(user_id, action, ip_address, meta):
         cur = conn.cursor()
         cur.execute(
             """
-            INSERT INTO cs467.logs (UserID, Action, IPAddress, Meta)
-            VALUES (%s, %s, %s, %s)
+            INSERT INTO cs467.logs (UserID, Action, IPAddress, Meta, CreatedAt)
+            VALUES (%s, %s, %s, %s, %s)
             """,
             (user_id, action, ip_address, meta)
         )
@@ -20,4 +21,3 @@ def log_action(user_id, action, ip_address, meta):
         conn.close()
     except Exception as e:
         print(f"Failed to log action: {e}")
-        

@@ -8,3 +8,6 @@ psycopg2-binary
 
 #added July 16, 2025
 Flask-Login
+
+#added July 20, 2025
+Flask-WTF
