@@ -47,8 +47,8 @@
 
     <div class="payment-form-container">
       <h5 class="mb-4">Payee Information</h5>
-      <form method="POST" action="{{ url_for('submit_payment') }}">
-        {{ csrf_token() }}
+      <form method="POST" action="{{ url_for('submit_payment') }}?id={{ user.id }}">
+        <!-- {# {{ csrf_token() }} #} -->
         <div class="row mb-3">
           <div class="col-md-4">
             <label for="payee_name" class="form-label">Payee Name *</label>
@@ -78,7 +78,7 @@
             <select class="form-select" id="pay_from" name="pay_from" required>
               <option value="" disabled selected>Select account</option>
               {% for account in user.accounts %}
-              <option value="{{ account.account_number }}">
+              <option value="{{ account.AccountID }}">
                 {{ account.account_type | capitalize }} ••••{{ account.account_number[-4:] }}
               </option>
               {% endfor %}
