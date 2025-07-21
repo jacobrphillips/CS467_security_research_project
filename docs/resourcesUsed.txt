@@ -7,3 +7,8 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects
 https://www.geeksforgeeks.org/javascript/how-to-call-javascript-function-in-html/
 https://www.youtube.com/watch?v=Rsn2G7-XpYk&ab_channel=FrancescoCiulla
 https://www.youtube.com/watch?v=FhorvGysZ6w&t=340s&ab_channel=KodeKloud
+https://stackoverflow.com/questions/49683892/pass-a-value-from-html-link-to-my-function-in-flask
+https://stackoverflow.com/questions/24892035/how-can-i-get-the-named-parameters-from-a-url-using-flask
+https://stackoverflow.com/questions/43925058/flask-view-raises-typeerror-got-unexpected-keyword-argument
+https://stackoverflow.com/questions/15182696/multiple-parameters-in-flask-approute
+https://flask.palletsprojects.com/en/stable/quickstart/
