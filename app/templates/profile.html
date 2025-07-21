@@ -19,14 +19,16 @@
       <a class="navbar-brand" href="#"><img src="../static/img/fauxbank-logo-2.png" alt="FauxBank Logo" /></a>
       <ul class="nav">
         <li class="nav-item">
-          <a class="nav-link" href="{{url_for('dashboard')}}">Dashboard</a>
+          <a class="nav-link" href="{{url_for('dashboard')}}?id={{id}}">Dashboard</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="/transactions">Transactions</a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link" href="/profile">Profile</a>
+          <a class="nav-link" href="/profile/{{id}}">Profile</a>
         </li>
+
         <li class="nav-item">
           <a class="nav-link" href="/logout">Logout</a>
         </li>
@@ -36,7 +38,7 @@
 
   <div id="userProfile">
 
-    <h3>Profile settings for {{ firstName }}</h3>
+    <h3>Profile settings</h3>
 
   </div>
 
@@ -67,7 +69,7 @@
       <h3>Update First Name:</h3>
       <div class="form-row">
         <label id="firstNameLabel" for="firstName">First Name:</label>
-        <input type="text" id="firstName" name="firstName" placeholder={{firstName}} maxlength="255">
+        <input type="text" id="firstName" name="firstName" placeholder="Bob123" maxlength="255" required>
       </div>
 
       <!--Citations 2, 3: Bootstrap buttons used for logging in and clearing data-->
