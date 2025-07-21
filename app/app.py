@@ -89,7 +89,17 @@ def dashboard():
         return render_template('dashboard.html', user=user)
     else:
         return render_template('index.html', error="User not found.")
+    
 
+@app.route('/profile/<firstName>', methods=['GET'])
+def profile(firstName):
+
+    return render_template('profile.html', firstName=firstName)
+
+
+@app.route('/updateUserProfile', methods = ['POST'])
+def updateUserProfile():
+    return render_template('dashboard.html')
 
 # --- Submit Payment route ---
 SECURE_MODE = True  # Toggle between secure and insecure SQL mode
