@@ -91,10 +91,9 @@ def dashboard():
         return render_template('index.html', error="User not found.")
     
 
-@app.route('/profile/<firstName>', methods=['GET'])
-def profile(firstName):
-
-    return render_template('profile.html', firstName=firstName)
+@app.route('/profile/<id>', methods=['GET'])
+def profile(id):
+    return render_template('profile.html', id=id)
 
 
 @app.route('/updateUserProfile', methods = ['POST'])
