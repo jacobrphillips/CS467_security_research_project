@@ -1,6 +1,6 @@
 from flask import Flask, redirect, render_template, request, session
 from flask_login import LoginManager
-from flask_wtf import CSRFProtect
+# from flask_wtf import CSRFProtect
 from models import User
 from dashboard import get_accounts
 from login import get_user_by_credentials
@@ -18,7 +18,7 @@ from db import get_connection
 # Source URL: https://stackoverflow.com/questions/12075535/flask-login-cant-understand-how-it-works
 
 app = Flask(__name__)
-app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
+# app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
 #csrf = CSRFProtect(app)
 
 
@@ -100,6 +100,21 @@ def profile(id):
 def updateUserProfile():
     return render_template('dashboard.html')
 
+
+# --- Payment route ---
+@app.route('/pay', methods=['GET'])
+def pay():
+    user_id = request.args.get('id') or session.get('user_id')
+    if not user_id:
+        return redirect('/')
+
+    user = get_accounts(user_id)
+    if user:
+        return render_template('pay.html', user=user)
+    else:
+        return redirect('/')
+
+
 # --- Submit Payment route ---
 SECURE_MODE = True  # Toggle between secure and insecure SQL mode
 
@@ -112,7 +127,7 @@ def submit_payment():
     address = request.form.get('address')
     amount = request.form.get('amount')
     payment_date = request.form.get('payment_date') or None
-    pay_from = request.form.get('pay_from')
+    pay_from = request.form.get('pay_from')  # This should be AccountID
     memo = request.form.get('memo') or ''
     user_id = request.args.get('id') or session.get('user_id')
 
@@ -120,7 +135,8 @@ def submit_payment():
         return redirect('/')
 
     if not all([payee_name, account_number, routing_number, amount, pay_from]):
-        return render_template('pay.html', error="Missing required fields")
+        user = get_accounts(user_id)
+        return render_template('pay.html', error="Missing required fields", user=user)
 
     conn = None
     cur = None
@@ -130,25 +146,20 @@ def submit_payment():
 
         if SECURE_MODE:
             cur.execute("""
-                INSERT INTO Transactions (
-                    user_id, account_number, payee_name, routing_number, address, amount, payment_date, memo
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-            """, (user_id, pay_from, payee_name, routing_number, address, amount, payment_date, memo))
+                INSERT INTO transactions (
+                    AccountID, Type, Amount, Description
+                ) VALUES (%s, %s, %s, %s)
+            """, (pay_from, 'payment', amount, memo))
 
             log_action(user_id, 'payment_scheduled_secure', request.remote_addr,
                        f'Scheduled ${amount} to {payee_name}')
         else:
-            payee_name = payee_name.replace("'", "''")
-            routing_number = routing_number.replace("'", "''")
-            address = address.replace("'", "''")
             memo = memo.replace("'", "''")
-
             raw_query = f"""
-                INSERT INTO Transactions (
-                    user_id, account_number, payee_name, routing_number, address, amount, payment_date, memo
+                INSERT INTO transactions (
+                    AccountID, Type, Amount, Description
                 ) VALUES (
-                    {user_id}, '{pay_from}', '{payee_name}', '{routing_number}', '{address}',
-                    {amount}, '{payment_date}', '{memo}'
+                    '{pay_from}', 'payment', {amount}, '{memo}'
                 )
             """
             cur.execute(raw_query)
@@ -173,13 +184,8 @@ def submit_payment():
             request.remote_addr,
             f'Payee: {payee_name} | Amount: {amount} | Memo: {memo} | Error: {str(e)}'
         )
-        log_action(
-            user_id,
-            'payment_attempt_failed',
-            request.remote_addr,
-            f'Payee: {payee_name} | Account: {account_number} | Amount: {amount} | Memo: {memo}'
-        )
-        return render_template('pay.html', error="Error processing payment. Please try again.")
+        user = get_accounts(user_id)
+        return render_template('pay.html', error="Error processing payment. Please try again.", user=user)
     finally:
         if conn:
             cur.close()
