@@ -21,11 +21,17 @@ services:
 # Date: 14th July 2025
 # Adapted from: Copilot Chat suggestion
 # Source URL: \docs\Copilot-Chat-1.pdf
+# Citation 6
   web:
     build:
       context: ./app
     container_name: cs467-web
     restart: always
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./app
+          target: ./app/
     ports:
       - "5000:5000"
     environment:

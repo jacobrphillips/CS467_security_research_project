@@ -50,7 +50,7 @@ This project is for research purposes only and contains vulnerable code - Oregon
 - Open the project in your IDE of choice
 - From the terminal, run the following command:
 ```bash
-docker-compose up --build
+docker-compose up --build --watch
 ```
 - Once the containers are running, open your browser of choice and navigate to:
 ```

@@ -19,7 +19,7 @@ from db import get_connection
 
 app = Flask(__name__)
 app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
-csrf = CSRFProtect(app)
+#csrf = CSRFProtect(app)
 
 
 # Citation for the following jinja2 extension:
@@ -66,6 +66,14 @@ def login():
     return render_template('index.html')
 
 
+# -- Logout route --
+@app.route('/logout', methods=['GET'])
+def logout():
+    """
+    Return user to main dashboard.
+    """
+    return render_template('index.html')
+
 # --- Dashboard route ---
 @app.route('/dashboard', methods=['GET'])
 def dashboard():
@@ -81,7 +89,16 @@ def dashboard():
         return render_template('dashboard.html', user=user)
     else:
         return render_template('index.html', error="User not found.")
+    
 
+@app.route('/profile/<id>', methods=['GET'])
+def profile(id):
+    return render_template('profile.html', id=id)
+
+
+@app.route('/updateUserProfile', methods = ['POST'])
+def updateUserProfile():
+    return render_template('dashboard.html')
 
 # --- Submit Payment route ---
 SECURE_MODE = True  # Toggle between secure and insecure SQL mode
