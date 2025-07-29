@@ -1,11 +1,14 @@
 from flask import Flask, redirect, render_template, request, session
-from flask_login import LoginManager
+from flask_login import LoginManager, current_user, login_user
 # from flask_wtf import CSRFProtect
 from models import User
 from dashboard import get_accounts
 from login import get_user_by_credentials
 from audit import log_action
 from db import get_connection
+from users import get_user_by_id
+from admin import get_all_users
+
 
 
 # Citation for the following code (lines 16 to 74):
@@ -18,7 +21,7 @@ from db import get_connection
 # Source URL: https://stackoverflow.com/questions/12075535/flask-login-cant-understand-how-it-works
 
 app = Flask(__name__)
-# app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
+app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
 #csrf = CSRFProtect(app)
 
 
@@ -38,33 +41,52 @@ def load_user(user_id):
     """
     Load a user by their user ID for Flask-Login.
     """
-    user = get_accounts(user_id)
+    user = get_user_by_id(user_id)
     if user:
-        return User(id=user['id'], email=user['email'])
+        return User(id=user['id'], email=user['email'], is_admin=user.get('is_admin', False))
     return None
-
 
 # --- Login route ---
 @app.route('/', methods=['GET', 'POST'])
 def login():
     """
-    Handle user login via email and password.
+    Handle user or admin login via email and password.
     """
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
 
-        user = get_user_by_credentials(email, password)
-        if user:
-            log_action(user['id'], 'login_success', request.remote_addr, 'Logged in via app.py')
-            return redirect(f"/dashboard?id={user['id']}")
+        user_data = get_user_by_credentials(email, password)
+        if user_data:
+            user = User(
+                id=user_data['id'],
+                email=user_data['email'],
+                is_admin=user_data.get('is_admin', False)
+            )
+
+            login_user(user)
+
+            log_action(user.id, 'login_success', request.remote_addr, 'Logged in via app.py')
+
+            if user.is_admin:
+                return redirect('/admin?admin=true')
+            else:
+                return redirect(f"/dashboard?id={user.id}")
         else:
-            log_action(None, 'login_failed', request.remote_addr, f'SQLi? Email: {email} | '
-                                                                  f'PW: {password}')
+            log_action(None, 'login_failed', request.remote_addr, f'SQLi? Email: {email} | PW: {password}')
             return render_template('index.html', error="Invalid email or password.")
 
     return render_template('index.html')
 
+# -- Admin Panel route --
+@app.route('/admin')
+def admin_panel():
+    admin = request.args.get('admin') == 'true'
+
+    if not admin:
+        return "Access denied: Admins only", 403
+    users = get_all_users()
+    return render_template('admin.html', users=users)
 
 # -- Logout route --
 @app.route('/logout', methods=['GET'])
@@ -83,7 +105,7 @@ def dashboard():
     user_id = request.args.get('id')
     if not user_id:
         return render_template('index.html', error="User does not exist.")
-
+    user_id = int(user_id)
     user = get_accounts(user_id)
     if user:
         return render_template('dashboard.html', user=user)
