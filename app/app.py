@@ -18,7 +18,11 @@ from db import get_connection
 # Source URL: https://stackoverflow.com/questions/12075535/flask-login-cant-understand-how-it-works
 
 app = Flask(__name__)
-# app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
+
+# We use a secret key to help us track sessions.
+app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
+
+
 #csrf = CSRFProtect(app)
 
 
@@ -56,6 +60,9 @@ def login():
 
         user = get_user_by_credentials(email, password)
         if user:
+            # If the login is valid, we want to set the session for the user.
+            # Citation 7
+            session['id'] = user['id']
             log_action(user['id'], 'login_success', request.remote_addr, 'Logged in via app.py')
             return redirect(f"/dashboard?id={user['id']}")
         else:
@@ -81,14 +88,27 @@ def dashboard():
     Display user accounts on the dashboard.
     """
     user_id = request.args.get('id')
-    if not user_id:
-        return render_template('index.html', error="User does not exist.")
 
-    user = get_accounts(user_id)
-    if user:
-        return render_template('dashboard.html', user=user)
-    else:
-        return render_template('index.html', error="User not found.")
+    # We want to first check if the session is valid. This
+    # Helps prevent attacks where the dashboard URL is modified
+    # to bypass login. The attacker may just try to hit the dashboard
+    # endpoint with random id values and successfully login.
+    # Citation 7
+    try:
+        if (str(session['id']) == str(user_id)):
+            user = get_accounts(user_id)
+
+            if user:
+                return render_template('dashboard.html', user=user)
+            
+            else:
+                return render_template('index.html', error="User not found.")
+ 
+    except KeyError:
+        return render_template('index.html')
+
+ 
+    return render_template('index.html', error="User does not exist.")
     
 
 @app.route('/profile/<id>', methods=['GET'])
