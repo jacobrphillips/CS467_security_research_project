@@ -15,10 +15,11 @@
 SET search_path TO cs467;
 
 -- USERS (weak “hash” on purpose)
-INSERT INTO users (FirstName, LastName, Email, PasswordHash)
+INSERT INTO users (FirstName, LastName, Email, PasswordHash, is_admin)
 VALUES
-  ('Richard', 'Le', 'richard@demo.com', 'password123'),
-  ('Jacob', 'Phillips', 'jacob@demo.com', 'password123');
+  ('Richard', 'Le', 'richard@demo.com', 'password123', FALSE),
+  ('Jacob', 'Phillips', 'jacob@demo.com', 'password123', FALSE),
+  ('Admin', 'Admin', 'admin@demo.com', 'password123', TRUE);
 
 -- UNENCRYPTED ACCOUNTS
 INSERT INTO accounts (UserID, AccountNumber, AccountType, Balance)
