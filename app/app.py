@@ -73,7 +73,7 @@ def login():
 
             # If the login is valid, we want to set the session for the user.
             # Citation 7
-            session['id'] = user['id']
+            session['id'] = user.id
             log_action(user.id, 'login_success', request.remote_addr, 'Logged in via app.py')
 
             if user.is_admin:
