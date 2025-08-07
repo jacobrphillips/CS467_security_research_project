@@ -18,7 +18,7 @@ from db import get_connection
 # Source URL: https://stackoverflow.com/questions/12075535/flask-login-cant-understand-how-it-works
 
 app = Flask(__name__)
-# app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
+app.secret_key = 'yikcDCanXxKF7MtLqE2D09wMGamcOTdG'
 #csrf = CSRFProtect(app)
 
 

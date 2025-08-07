@@ -20,12 +20,19 @@ VALUES
   ('Richard', 'Le', 'richard@demo.com', 'password123'),
   ('Jacob', 'Phillips', 'jacob@demo.com', 'password123');
 
--- ACCOUNTS
+-- UNENCRYPTED ACCOUNTS
 INSERT INTO accounts (UserID, AccountNumber, AccountType, Balance)
 VALUES
   (1, 'CHK1001', 'checking', 1500.00),
   (1, 'SVG1001', 'savings',   500.00),
   (2, 'CHK2001', 'checking',  750.00);
+
+-- ENCRYPTED ACCOUNTS
+-- INSERT INTO accounts (UserID, AccountNumber, AccountType, Balance)
+-- VALUES
+--   (1, public.pgp_sym_encrypt('CHK1001', 'q3EplP8kz1M7/XZf83+LFxUqH9JLnzXkeDKl6r+Xy8E=', 'cipher-algo=aes256'), 'checking', 1500.00),
+--   (1, public.pgp_sym_encrypt('SVG1001', 'q3EplP8kz1M7/XZf83+LFxUqH9JLnzXkeDKl6r+Xy8E=', 'cipher-algo=aes256'), 'savings', 500.00),
+--   (2, public.pgp_sym_encrypt('CHK2001', 'q3EplP8kz1M7/XZf83+LFxUqH9JLnzXkeDKl6r+Xy8E=', 'cipher-algo=aes256'), 'checking', 750.00);
 
 -- INITIAL TRANSACTIONS
 INSERT INTO transactions (AccountID, Type, Amount, Description)
