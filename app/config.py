@@ -1,1 +1,1 @@
-USE_INSECURE_QUERIES = True  # Set to False when testing secure mode
+USE_INSECURE_QUERIES = False  # Set to False when testing secure mode
