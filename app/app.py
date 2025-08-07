@@ -1,5 +1,5 @@
 from flask import Flask, redirect, render_template, request, session
-from flask_login import LoginManager, current_user, login_user
+from flask_login import LoginManager, current_user, login_user, login_required
 # from flask_wtf import CSRFProtect
 from models import User
 from dashboard import get_accounts
@@ -48,6 +48,7 @@ def load_user(user_id):
 
 # --- Login route ---
 @app.route('/', methods=['GET', 'POST'])
+@login_required
 def login():
     """
     Handle user or admin login via email and password.
@@ -69,7 +70,7 @@ def login():
             log_action(user.id, 'login_success', request.remote_addr, 'Logged in via app.py')
 
             if user.is_admin:
-                return redirect('/admin?admin=true')
+                return redirect('/admin')
             else:
                 return redirect(f"/dashboard?id={user.id}")
         else:
@@ -78,13 +79,23 @@ def login():
 
     return render_template('index.html')
 
-# -- Admin Panel route --
-@app.route('/admin')
-def admin_panel():
-    admin = request.args.get('admin') == 'true'
+# -- Insecure Admin Panel route --
+# @app.route('/admin')
+# def admin_panel():
+#     admin = request.args.get('admin') == 'true'
 
-    if not admin:
+#     if not admin:
+#         return "Access denied: Admins only", 403
+#     users = get_all_users()
+#     return render_template('admin.html', users=users)
+
+# -- Secure Admin Panel route --
+@app.route('/admin')
+@login_required
+def admin_panel():
+    if request.args.get('admin') == 'true' or not current_user.is_admin:
         return "Access denied: Admins only", 403
+
     users = get_all_users()
     return render_template('admin.html', users=users)
 
