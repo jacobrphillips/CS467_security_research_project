@@ -33,6 +33,7 @@ def get_user_by_credentials(email, password):
             'id': user[0],
             'first_name': user[1],
             'last_name': user[2],
-            'email': user[3]
+            'email': user[3],
+            'is_admin': user[7]
         }
     return None

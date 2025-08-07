@@ -8,6 +8,10 @@ class User(UserMixin):
     """
     User class for Flask-Login integration.
     """
-    def __init__(self, id, email):
+    def __init__(self, id, email, is_admin=False):
         self.id = id
         self.email = email
+        self.is_admin = is_admin
+
+    def get_id(self):
+        return str(self.id)
