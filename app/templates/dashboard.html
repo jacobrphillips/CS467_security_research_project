@@ -61,13 +61,13 @@
               <strong>Balance:</strong> ${{ "{:,.2f}".format(account.balance)
               }}
             </p>
-            <p class="card-text">
-              <strong>Account Number:</strong> {{ account.account_number }}
-            </p>
-            <!-- Mask Account Number -->
             <!-- <p class="card-text">
-              <strong>Account Number:</strong> *** {{ account.account_number[-4:] }}
+              <strong>Account Number:</strong> {{ account.account_number }}
             </p> -->
+            <!-- Mask Account Number -->
+            <p class="card-text">
+              <strong>Account Number:</strong> *** {{ account.account_number[-4:] }}
+            </p>
             <p class="card-text">
               <small class="text-muted">Opened on {{ account.account_created_at.strftime('%Y-%m-%d')
                 }}</small>
@@ -128,9 +128,9 @@
               <ul class="list-group list-group-flush">
                 {% for t in all_transactions %}
                 <li class="list-group-item">
-                  <strong>{{ t.account_type.capitalize() }} ({{ t.account_number }}):</strong>
+                  <!-- <strong>{{ t.account_type.capitalize() }} ({{ t.account_number }}):</strong> -->
                   <!-- Mask Account Number -->
-                  <!-- <strong>{{ t.account_type.capitalize() }} (*** {{ t.account_number[-4:] }}):</strong> -->
+                  <strong>{{ t.account_type.capitalize() }} (*** {{ t.account_number[-4:] }}):</strong>
                   {{ t.type | capitalize }} — ${{ "{:,.2f}".format(t.amount) }} <br />
                   <small>{{ t.description or 'No description' }}</small><br />
                   <small class="text-muted">{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</small>

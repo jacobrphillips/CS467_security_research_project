@@ -31,8 +31,8 @@ CREATE TABLE users (
 CREATE TABLE accounts (
     AccountID      SERIAL PRIMARY KEY,
     UserID         INT NOT NULL REFERENCES users(UserID) ON DELETE CASCADE,
-    AccountNumber VARCHAR(20) UNIQUE NOT NULL,
-    -- AccountNumber  BYTEA UNIQUE NOT NULL,
+    -- AccountNumber VARCHAR(20) UNIQUE NOT NULL,
+    AccountNumber  BYTEA UNIQUE NOT NULL,
     AccountType    VARCHAR(10) CHECK (AccountType IN ('checking', 'savings')),
     Balance        DECIMAL(12,2) DEFAULT 0,
     CreatedAt      TIMESTAMP DEFAULT NOW(),
