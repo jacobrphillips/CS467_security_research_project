@@ -37,6 +37,7 @@ services:
     environment:
       FLASK_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@db:5432/cs467db
+      DB_ENCRYPTION_KEY: q3EplP8kz1M7/XZf83+LFxUqH9JLnzXkeDKl6r+Xy8E=
     depends_on:
       - db
     networks:

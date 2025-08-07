@@ -9,8 +9,11 @@ from audit import log_action
 
 def get_accounts(user_id):
     try:
+        # encryption_key = os.environ.get('DB_ENCRYPTION_KEY')
         conn = get_connection()
         cur = conn.cursor()
+
+        # -- INSECURE QUERY
         cur.execute("""
             SELECT 
                 users.UserID, users.FirstName, users.LastName, users.Email, users.CreatedAt, users.UpdatedAt,
@@ -22,6 +25,21 @@ def get_accounts(user_id):
             WHERE users.UserID = %s
             ORDER BY accounts.AccountID, transactions.CreatedAt DESC;
         """, (user_id,))
+
+        # -- DECRYPT QUERY --
+        # cur.execute("""
+        #     SELECT 
+        #         users.UserID, users.FirstName, users.LastName, users.Email, users.CreatedAt, users.UpdatedAt,
+        #         accounts.AccountID, 
+        #         pgp_sym_decrypt(accounts.AccountNumber, %s) AS AccountNumber,
+        #         accounts.AccountType, accounts.Balance, accounts.CreatedAt,
+        #         transactions.TransactionID, transactions.Type, transactions.Amount, transactions.Description, transactions.CreatedAt
+        #     FROM cs467.users
+        #     JOIN cs467.accounts ON users.UserID = accounts.UserID
+        #     LEFT JOIN cs467.transactions ON accounts.AccountID = transactions.AccountID
+        #     WHERE users.UserID = %s
+        #     ORDER BY accounts.AccountID, transactions.CreatedAt DESC;
+        # """, (encryption_key, user_id))
 
         rows = cur.fetchall()
         cur.close()
