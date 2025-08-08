@@ -12,3 +12,6 @@ https://stackoverflow.com/questions/24892035/how-can-i-get-the-named-parameters-
 https://stackoverflow.com/questions/43925058/flask-view-raises-typeerror-got-unexpected-keyword-argument
 https://stackoverflow.com/questions/15182696/multiple-parameters-in-flask-approute
 https://flask.palletsprojects.com/en/stable/quickstart/
+https://www.devart.com/dbforge/postgresql/studio/compare-dates.html
+https://neon.com/postgresql/postgresql-date-functions/postgresql-now
+https://www.geeksforgeeks.org/python/check-if-string-contains-substring-in-python/
