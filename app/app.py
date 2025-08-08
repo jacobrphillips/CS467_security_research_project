@@ -61,6 +61,13 @@ def login():
         email = request.form['email']
         password = request.form['password']
 
+        # If the user attempted a SQL Injection attack, we log it.
+        # We also run the scanner to get our alert generated.
+        if ("'--" in email):
+            log_system_action("SQL Injection Attack", request.remote_addr, f"Email: {email} | PW: {password}")
+            alert_message = real_time_scanner()
+            print(alert_message)
+
         user_data = get_user_by_credentials(email, password)
         if user_data:
             user = User(
