@@ -4,10 +4,11 @@ from flask_login import LoginManager, current_user, login_user, login_required
 from models import User
 from dashboard import get_accounts
 from login import get_user_by_credentials
-from audit import log_action
+from audit import log_action, log_system_action
 from db import get_connection
 from users import get_user_by_id
 from admin import get_all_users
+from scanner import real_time_scanner
 
 
 
@@ -52,7 +53,6 @@ def load_user(user_id):
 
 # --- Login route ---
 @app.route('/', methods=['GET', 'POST'])
-@login_required
 def login():
     """
     Handle user or admin login via email and password.
