@@ -94,7 +94,7 @@ CREATE TABLE system_logs (
     Meta       TEXT,
     CreatedAt  TIMESTAMP DEFAULT NOW()
 
-)
+);
 
 -- ADMIN USER ROLE ALTERATION
 ALTER TABLE cs467.users
