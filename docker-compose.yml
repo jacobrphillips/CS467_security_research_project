@@ -2,13 +2,12 @@ version: '3.9'
 
 services:
   db:
-    image: postgres:15
+    image: postgres:15.8
     container_name: cs467-db
     restart: always
-    ports:
-      - "5432:5432"
     environment:
       POSTGRES_USER: postgres
+      # POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: cs467db
     volumes:
@@ -16,6 +15,11 @@ services:
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
     networks:
       - cs467-net
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d cs467db || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 # Citation for the following web service configuration:
 # Date: 14th July 2025
@@ -44,14 +48,14 @@ services:
       - "5000"
 
   pgadmin:
-    image: dpage/pgadmin4
+    image: dpage/pgadmin4:8.9
     container_name: cs467-pgadmin
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@cs467.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_DEFAULT_EMAIL: admin@example.local
+      PGADMIN_DEFAULT_PASSWORD: StrongAdminPassword
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     depends_on:
       - db
     networks:

@@ -21,9 +21,6 @@
         <li class="nav-item">
           <a class="nav-link" href="{{url_for('dashboard')}}?id={{user.id}}">Dashboard</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/transactions">Transactions</a>
-        </li>
 
         <li class="nav-item">
           <a class="nav-link" href="/profile/{{user.id}}">Profile</a>
@@ -86,10 +83,8 @@
               Quick Actions
             </h5>
             <div class="button-row">
-              <button type="button" class="btn btn-primary"><a class="quick-actions-nav-link" href="/pay?id={{ user.id }}">Pay
+              <button type="button" class="btn btn-primary"><a class="quick-actions-nav-link" href="/pay">Pay
                   Bills</a></button>
-              <button type="button" class="btn btn-info"> <a class="quick-actions-nav-link"
-                  href="/transactions">Transactions</a></button>
             </div>
           </div>
         </div>
