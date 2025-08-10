@@ -31,7 +31,6 @@ services:
       watch:
         - action: sync+restart
           path: ./app
-          target: ./app
     environment:
       FLASK_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@db:5432/cs467db

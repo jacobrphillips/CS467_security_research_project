@@ -1,0 +1,12 @@
+Project Citations:
+
+1. “Date.prototype.getTime() - JavaScript | MDN.” Developer.mozilla.org, developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime.
+2. Bootstrap. “Bootstrap.” Getbootstrap.com, 2022, getbootstrap.com/.
+3. NeuralNine. “Full Flask Course for Python - from Basics to Deployment.” YouTube, NeuralNine, 21 July 2024, www.youtube.com/watch?v=oQ5UfJqW5Jo. Accessed 17 Apr. 2025.
+4. “Basic Concepts of Flexbox.” MDN Web Docs, Mozilla, developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox.
+5. user2763557, and Rajan Benipuri. “My Main Container Is Not Covering the Entire Page While Using Flexbox and Sitting to the Left Even When I Try to Center.” Stack Overflow, 11 Mar. 2018, stackoverflow.com/questions/49225502/my-main-container-is-not-covering-the-entire-page-while-using-flexbox-and-sittin/49225641.
+6. EmileC, and userRR. “Docker Compose Watch Service Crashes.” StackOverflow, StackOverflow, stackoverflow.com/questions/78934835/docker-compose-watch-service-crashes. Accessed 20 July 2025.
+7. NeuralNine. “Sessions & Cookies - Flask Tutorial Series #6.” YouTube, NeuralNine, 9 Mar. 2024, www.youtube.com/watch?v=8jOgqA7nlLo. Accessed 6 Apr. 2025.
+8. Devart. “PostgreSQL Compare Dates: Definition and Examples of Syntax.” Devart.com, 2020, www.devart.com/dbforge/postgresql/studio/compare-dates.html. Accessed 7 Aug. 2025.
+9. Neon. “PostgreSQL NOW() Function.” Neon, 27 Jan. 2024, neon.com/postgresql/postgresql-date-functions/postgresql-now. Accessed 7 Aug. 2025.
+10. Real Python. “Python Sleep(): How to Add Time Delays to Your Code.” Realpython.com, Real Python, 16 Oct. 2019, realpython.com/python-sleep/. Accessed 6 Aug. 2025.

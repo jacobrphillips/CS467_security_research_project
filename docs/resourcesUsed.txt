@@ -1,0 +1,17 @@
+These are general resources used for the project that may not be direct code,
+but still had a place in our project worth mentioning.
+
+https://www.atlassian.com/git/tutorials/using-branches
+https://www.youtube.com/watch?v=Lf3DYRvCPFo&ab_channel=KahanDataSolutions
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime
+https://www.geeksforgeeks.org/javascript/how-to-call-javascript-function-in-html/
+https://www.youtube.com/watch?v=Rsn2G7-XpYk&ab_channel=FrancescoCiulla
+https://www.youtube.com/watch?v=FhorvGysZ6w&t=340s&ab_channel=KodeKloud
+https://stackoverflow.com/questions/49683892/pass-a-value-from-html-link-to-my-function-in-flask
+https://stackoverflow.com/questions/24892035/how-can-i-get-the-named-parameters-from-a-url-using-flask
+https://stackoverflow.com/questions/43925058/flask-view-raises-typeerror-got-unexpected-keyword-argument
+https://stackoverflow.com/questions/15182696/multiple-parameters-in-flask-approute
+https://flask.palletsprojects.com/en/stable/quickstart/
+https://www.devart.com/dbforge/postgresql/studio/compare-dates.html
+https://neon.com/postgresql/postgresql-date-functions/postgresql-now
+https://www.geeksforgeeks.org/python/check-if-string-contains-substring-in-python/

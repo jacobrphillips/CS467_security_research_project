@@ -4,10 +4,11 @@ from flask_login import LoginManager, current_user, login_user, login_required
 from models import User
 from dashboard import get_accounts
 from login import get_user_by_credentials
-from audit import log_action
+from audit import log_action, log_system_action
 from db import get_connection
 from users import get_user_by_id
 from admin import get_all_users
+from scanner import real_time_scanner
 
 
 
@@ -59,6 +60,14 @@ def login():
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
+
+        # If the user attempted a SQL Injection attack, we log it.
+        # We also run the scanner to get our alert generated.
+        if ("'--" in email):
+            log_system_action("SQL Injection Attack", request.remote_addr, f"Email: {email} | PW: {password}")
+            alert_message = real_time_scanner()
+            print(alert_message)
+
 
         user_data = get_user_by_credentials(email, password)
         if user_data:

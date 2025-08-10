@@ -1,0 +1,13 @@
+# Citation for the following requirements configuration:
+# Date: 14th July 2025
+# Adapted from: Copilot Chat suggestion
+# Source URL: \docs\Copilot-Chat-1.pdf
+
+Flask
+psycopg2-binary
+
+#added July 16, 2025
+Flask-Login
+
+#added July 20, 2025
+Flask-WTF
