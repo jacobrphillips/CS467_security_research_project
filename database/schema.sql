@@ -86,6 +86,16 @@ CREATE TABLE logs (
     CreatedAt  TIMESTAMP DEFAULT NOW()
 );
 
+CREATE TABLE system_logs (
+
+    LogID      SERIAL PRIMARY KEY,
+    Action     VARCHAR(50) NOT NULL,
+    IPAddress  INET,
+    Meta       TEXT,
+    CreatedAt  TIMESTAMP DEFAULT NOW()
+
+);
+
 -- ADMIN USER ROLE ALTERATION
 ALTER TABLE cs467.users
 ADD COLUMN is_admin BOOLEAN DEFAULT FALSE;
