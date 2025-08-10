@@ -31,9 +31,6 @@ services:
       watch:
         - action: sync+restart
           path: ./app
-          target: ./app/
-    ports:
-      - "5000:5000"
     environment:
       FLASK_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@db:5432/cs467db
@@ -42,6 +39,8 @@ services:
       - db
     networks:
       - cs467-net
+    expose:
+      - "5000"
 
   pgadmin:
     image: dpage/pgadmin4
@@ -56,6 +55,20 @@ services:
       - db
     networks:
       - cs467-net
+
+  nginx:
+      image: nginx:latest
+      container_name: cs467-nginx
+      restart: always
+      ports:
+        - "443:443"
+      volumes:
+        - ./nginx.conf:/etc/nginx/nginx.conf
+        - ./certs:/etc/nginx/certs
+      depends_on:
+        - web
+      networks:
+        - cs467-net
 
 networks:
   cs467-net:

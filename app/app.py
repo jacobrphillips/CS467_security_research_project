@@ -68,6 +68,7 @@ def login():
             alert_message = real_time_scanner()
             print(alert_message)
 
+
         user_data = get_user_by_credentials(email, password)
         if user_data:
             user = User(
@@ -119,6 +120,9 @@ def logout():
     """
     Return user to main dashboard.
     """
+    #Ensure user session is logged out completely to prevent attackers reusing
+    #stale authentication data
+    session.clear()
     return render_template('index.html')
 
 # --- Dashboard route ---

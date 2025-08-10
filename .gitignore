@@ -352,4 +352,4 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
-# End of https://www.toptal.com/developers/gitignore/api/python,flask,visualstudiocode,linux,windows,macos
+# End of https://www.toptal.com/developers/gitignore/api/python,flask,visualstudiocode,linux,windows,macoscerts/ certs/*.key certs/*.crt

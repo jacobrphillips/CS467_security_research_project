@@ -61,6 +61,43 @@ http://localhost:5000
 docker-compose down -v
 ```
 
+## Local HTTPS via NGINX (Docker)
+
+This app terminates TLS at NGINX and proxies to Flask on port 5000 inside the Docker network.
+
+**One-time setup (local dev):**
+1. Create certs:
+```bash
+  mkdir -p certs
+  openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+    -keyout certs/server.key -out certs/server.crt
+```
+
+2. Ensure certs aren’t committed:
+```bash
+certs/
+certs/*.key
+certs/*.crt
+```
+(These entries are already in .gitignore.)
+
+Run: 
+```bash
+docker compose up --build
+```
+
+Visit https://127.0.0.1 and accept the self-signed cert warning. HTTP is intentionally refused.
+
+How it works:
+- nginx listens on 443, serves server.crt/server.key, and proxy_passes to http://web:5000.
+- web (Flask) is only expose: 5000—no host port.
+- Forwarded headers: X-Forwarded-For, X-Forwarded-Proto, etc.
+
+Troubleshooting:
+- Check containers: docker compose ps
+- NGINX logs: docker compose logs -f nginx
+- Validate config: docker exec -it cs467-nginx nginx -t
+
 ## Workflow
 
 - All changes must be submitted via Pull Request
